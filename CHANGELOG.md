@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- README 增加安装说明与右侧栏面板截图。
+
 ## 1.0.0
 
 - 首次公开发布：DeepSeek Harness 右侧栏「磁盘空间」面板。
