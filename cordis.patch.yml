@@ -1,0 +1,4 @@
+- insert:
+    - id: disk-analyzer
+      name: '@unihc/dsh-disk-analyzer'
+      config: {}

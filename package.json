@@ -1,0 +1,66 @@
+{
+  "name": "@unihc/dsh-disk-analyzer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Disk space analysis sidebar panel for DeepSeek Harness: read-only scan, three-tier cleanup report, and user-confirmed file operations.",
+  "license": "MIT",
+  "author": "unihc",
+  "homepage": "https://github.com/Uni-h/dsh-disk-analyzer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Uni-h/dsh-disk-analyzer.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "disk-space",
+    "disk-cleanup",
+    "windows"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "analyzer.js",
+    "scan.js",
+    "rules.js",
+    "classify.js",
+    "report.js",
+    "store.js",
+    "ops.js",
+    "elevate.js",
+    "inspect.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "prepublishOnly": "node scripts/verify-pack.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "win32"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

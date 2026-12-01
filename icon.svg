@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <circle cx="18" cy="18" r="11" stroke="#3f9b6b" stroke-width="4" stroke-linecap="round" stroke-dasharray="20 49.115" transform="rotate(-90 18 18)"/>
+  <circle cx="18" cy="18" r="11" stroke="#c98a2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="20 49.115" transform="rotate(30 18 18)"/>
+  <circle cx="18" cy="18" r="11" stroke="#7d8894" stroke-width="4" stroke-linecap="round" stroke-dasharray="20 49.115" transform="rotate(150 18 18)"/>
+  <circle cx="18" cy="18" r="3.2" fill="#2f6f9f"/>
+</svg>

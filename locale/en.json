@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Disk space",
+    "description": "A persistent right-sidebar panel: one-click read-only disk scan grouped into safe to clean / needs confirmation / leave alone, with path, size, risk and what deleting would affect. Supports recycle bin, move, permanent delete, temp cleanup, and asks for administrator rights when Windows requires them."
+  }
+}
