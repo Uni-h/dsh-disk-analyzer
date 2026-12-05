@@ -1,6 +1,6 @@
 {
   "name": "@unihc/dsh-disk-analyzer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Disk space analysis sidebar panel for DeepSeek Harness: read-only scan, three-tier cleanup report, and user-confirmed file operations.",
   "license": "MIT",

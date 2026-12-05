@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-disk-analyzer',
+  id: '@unihc/dsh-disk-analyzer',
   factory(require) {
     const React = require('react')
     const h = React.createElement

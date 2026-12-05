@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- 修复 npm 包内 `client.js` 的模块 id 仍是旧的 `@local/dsh-disk-analyzer`：安装后客户端半边加载失败，右侧栏「磁盘空间」面板和侧栏底部按钮不会出现。
+- `scripts/verify-pack.mjs` 增加校验：`client.js` 的 loader id 与 `cordis.patch.yml` 的 `name` 必须等于包名。
+
 ## 1.0.1
 
 - README 增加安装说明与右侧栏面板截图。

@@ -55,6 +55,21 @@ for (const file of packed) {
   }
 }
 
+// The browser bundle registers its factory under the package name. A stale id
+// (for example after renaming `@local/<pkg>` to `@unihc/<pkg>`) makes the
+// client module system reject the bundle — "duplicate factory registration" or
+// "[web boot] … entries did not activate" — and the plugin's UI silently
+// disappears. `cordis.patch.yml` names the same module for the Loader.
+const clientSource = readFileSync(path.join(root, 'client.js'), 'utf8')
+const loader = /__ModuleLoader__[\s\S]{0,300}?\.load\(\{[\s\S]{0,200}?id:\s*['"]([^'"]+)['"]/.exec(clientSource)
+if (loader === null) problems.push('client.js has no window.__ModuleLoader__.load({ id }) registration')
+else if (loader[1] !== pkg.name) problems.push(`client.js registers id "${loader[1]}" but the package is "${pkg.name}"`)
+
+const patch = readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
+const patchName = /^\s*name:\s*['"]?([^'"\n#]+?)['"]?\s*$/m.exec(patch)
+if (patchName === null) problems.push('cordis.patch.yml has no name: row')
+else if (patchName[1].trim() !== pkg.name) problems.push(`cordis.patch.yml names "${patchName[1].trim()}" but the package is "${pkg.name}"`)
+
 if (!packed.has('package.json')) problems.push('package.json is missing from the package')
 
 if (problems.length > 0) {
